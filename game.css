@@ -1,0 +1,25 @@
+@font-face{font-family:Barlow;src:url(./Barlow-SemiBold.ttf)}
+:root{background:#101813;color:#fff8e8;font:18px Barlow,system-ui,sans-serif;color-scheme:dark}
+body{margin:0;overflow:hidden;user-select:none}
+[hidden]{display:none!important}
+canvas,#cover{display:block;width:100vw;height:100vh;position:fixed;inset:0;outline:0;touch-action:none}
+#cover{display:flex;align-items:center;background:linear-gradient(90deg,#07110df5,#0a151296 44%,#1017181c 80%),linear-gradient(0deg,#0c1413bb,transparent 30%),url(./cove.jpg) 55% 50%/cover no-repeat,#1d372e}
+.panel{width:min(540px,83vw);margin-left:8vw}
+.panel img{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 12px #0004);margin-bottom:clamp(20px,6vh,60px)}
+.line,footer{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#message{white-space:pre-line;overflow-wrap:anywhere;max-height:35vh;overflow-y:auto}
+#amount{color:#ffc56b;white-space:nowrap;font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:7px;appearance:none;margin:12px 0 30px;border:0}
+progress::-webkit-progress-bar{background:#ffffff30}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#ed660a,#ffbd23)}
+p{font-size:clamp(13px,1.15vw,16px);line-height:1.8;color:#fff3dcdf}
+kbd{font:inherit;border:1px solid #fff6;border-radius:4px;padding:2px 6px;color:#fff8ed}
+button{border:none;cursor:pointer;background:#ffb039;color:#1c140d;font:inherit;border-radius:6px;padding:.6em 1.4em}
+button:hover{filter:brightness(1.15)}
+footer{position:absolute;left:8vw;right:6vw;bottom:5vh;color:#f7ebd8c9;font-size:14px;letter-spacing:.04em}
+a{color:inherit;text-underline-offset:4px}
+#tools{position:fixed;top:14px;right:16px;display:flex;gap:8px;align-items:center}
+#full,#stats,#notice{background:#0b1712cc;color:#fff6e5;border-radius:6px;padding:9px 13px;font-size:14px}
+#full{display:grid;place-content:center}
+#notice{position:fixed;left:50%;top:3vh;transform:translateX(-50%);pointer-events:none}
+@media(max-height:480px){.panel img{width:46%}footer{display:none}}

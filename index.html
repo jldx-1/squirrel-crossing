@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111915">
+<title>Squirrel Crossing · Tidal Cove</title>
+<link rel="stylesheet" href="./game.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="Squirrel Crossing. Use the arrow keys to select a menu item and Enter to confirm."></canvas>
+<section id="cover">
+  <div class="panel">
+    <img src="./banner.png" alt="Squirrel Crossing" width="750" height="250">
+    <div id="loading">
+      <div class="line"><span id="message" role="status">Checking WebGPU</span><output id="amount"></output></div>
+      <progress id="progress" max="100" value="0"></progress>
+    </div>
+    <button id="return" hidden>Return to game</button>
+    <p id="hint"><kbd>W A S D</kbd> Move &nbsp; <kbd>Space</kbd> Jump &nbsp; <kbd>E</kbd> Interact &nbsp; <kbd>Esc</kbd> Pause</p>
+  </div>
+  <footer><span>WebGPU · WebAssembly</span><a href="./credits.html" target="_blank" rel="noopener">Game credits</a></footer>
+</section>
+<div id="tools" hidden>
+  <output id="stats" hidden></output>
+  <button id="full" aria-label="Toggle fullscreen" title="Fullscreen (F11)">
+    <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg>
+  </button>
+</div>
+<div id="notice" role="status" hidden></div>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

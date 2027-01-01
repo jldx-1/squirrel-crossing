@@ -1,0 +1,295 @@
+{
+  "license": "CC0-1.0",
+  "source_resolution": "1K maps",
+  "assets": [
+    {
+      "role": "asphalt",
+      "provider": "ambientCG",
+      "asset": "Asphalt023S",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "semantic": "archive",
+          "url": "https://ambientcg.com/get?file=Asphalt023S_1K-PNG.zip",
+          "file": "Asphalt023S_1K-PNG.zip",
+          "sha256": "a753772cd44a4e64fb30edc68334b504a5360c32bfc9c1279e797f9d8823d6cf",
+          "bytes": 18779226
+        }
+      ],
+      "page": "https://ambientcg.com/a/Asphalt023S",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "authors": [
+        "Lennart Demes"
+      ],
+      "dimensions_cm": [
+        125,
+        125
+      ],
+      "archive_contents": [
+        "Asphalt023S_1K-PNG.usdc",
+        "Asphalt023S_1K-PNG_AmbientOcclusion.png",
+        "Asphalt023S_1K-PNG_Color.png",
+        "Asphalt023S_1K-PNG_Displacement.png",
+        "Asphalt023S_1K-PNG_NormalDX.png",
+        "Asphalt023S_1K-PNG_NormalGL.png",
+        "Asphalt023S_1K-PNG_Roughness.png",
+        "Asphalt023S_1K-PNG.blend",
+        "Asphalt023S_1K-PNG.mtlx",
+        "Asphalt023S_1K-PNG.tres",
+        "Asphalt023S.png"
+      ]
+    },
+    {
+      "role": "oak-bark",
+      "provider": "Poly Haven",
+      "asset": "jolcham_oak_bark_01",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "semantic": "color",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_diff_1k.png",
+          "file": "jolcham_oak_bark_01-color.png",
+          "sha256": "81aa2de68497e471516ae6c64331638f57e44eba73387772ba486fd62c2b6ba5",
+          "bytes": 11573509
+        },
+        {
+          "semantic": "normal",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_nor_gl_1k.png",
+          "file": "jolcham_oak_bark_01-normal.png",
+          "sha256": "0b054cfd8db2cf6a4821877587ac79868e149fa0a0d3731c9208b6fd8188633e",
+          "bytes": 12010462
+        },
+        {
+          "semantic": "height",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_disp_1k.png",
+          "file": "jolcham_oak_bark_01-height.png",
+          "sha256": "4bcd2c3a36b68a020beb25f4034c4eabf41033433212ca19de0f3bd92a1dada3",
+          "bytes": 3467899
+        },
+        {
+          "semantic": "roughness",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_rough_1k.png",
+          "file": "jolcham_oak_bark_01-roughness.png",
+          "sha256": "3c57119f21d218613bbc122ecf61567c6a0f29f3d5f9a1468ac71527558bba96",
+          "bytes": 3416259
+        },
+        {
+          "semantic": "ao",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_ao_1k.png",
+          "file": "jolcham_oak_bark_01-ao.png",
+          "sha256": "4f8fce1262f5ba8b29ef1658aa430b6d07975642db8bcfb8f6ee538c59bfbe48",
+          "bytes": 3955616
+        }
+      ],
+      "page": "https://polyhaven.com/a/jolcham_oak_bark_01",
+      "license_url": "https://polyhaven.com/license",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "dimensions_mm": [
+        1000,
+        2000
+      ]
+    },
+    {
+      "role": "maple-bark",
+      "provider": "Poly Haven",
+      "asset": "trident_maple_bark",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "semantic": "color",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/trident_maple_bark/trident_maple_bark_diff_1k.png",
+          "file": "trident_maple_bark-color.png",
+          "sha256": "6475e7f04df459760579fc42e1e339c8afae60d9973eb0c9431e073aa5ab4c66",
+          "bytes": 5538339
+        },
+        {
+          "semantic": "normal",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/trident_maple_bark/trident_maple_bark_nor_gl_1k.png",
+          "file": "trident_maple_bark-normal.png",
+          "sha256": "696142a8b262b6f691a14d96dd4fdf43590296b44d6275ac43a4f425adad081b",
+          "bytes": 5803998
+        },
+        {
+          "semantic": "height",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/trident_maple_bark/trident_maple_bark_disp_1k.png",
+          "file": "trident_maple_bark-height.png",
+          "sha256": "3cf18067a4778dd1a8ef7b8b3131b6af2814d661c68b4d56555ef0e06933c6cd",
+          "bytes": 1687901
+        },
+        {
+          "semantic": "roughness",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/trident_maple_bark/trident_maple_bark_rough_1k.png",
+          "file": "trident_maple_bark-roughness.png",
+          "sha256": "d8b618cb21a8e1eefadd622c684d7c819b56480b0b1c85466eeee1b7ab02d7a2",
+          "bytes": 1635796
+        },
+        {
+          "semantic": "ao",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/trident_maple_bark/trident_maple_bark_ao_1k.png",
+          "file": "trident_maple_bark-ao.png",
+          "sha256": "c627fde3f8b369440e3e965c194e3e6d7ee5c6b40c3dd4ab6dc49a3948288c4c",
+          "bytes": 1877510
+        }
+      ],
+      "page": "https://polyhaven.com/a/trident_maple_bark",
+      "license_url": "https://polyhaven.com/license",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "dimensions_mm": [
+        1800.0000715255737,
+        1800.0000715255737
+      ]
+    },
+    {
+      "role": "oak-leaf",
+      "provider": "CGBookcase",
+      "asset": "OakLeaf01",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "semantic": "color",
+          "url": "https://cgbookcase.b-cdn.net/textures/thumbnails/OakLeaf01_1K/OakLeaf01_1K_front_BaseColor.png",
+          "file": "OakLeaf01_1K_front_BaseColor.png",
+          "sha256": "6de83fdf9b8384949d11db94778d9db3186a456d0076c66c05094b2f0a24ef7b",
+          "bytes": 714444
+        },
+        {
+          "semantic": "normal",
+          "url": "https://cgbookcase.b-cdn.net/textures/thumbnails/OakLeaf01_1K/OakLeaf01_1K_front_Normal.png",
+          "file": "OakLeaf01_1K_front_Normal.png",
+          "sha256": "6c4685ac32baaec71db1cf31ad9bd8510b7406f577e5f7f88229aad76e777aa1",
+          "bytes": 1132637
+        },
+        {
+          "semantic": "height",
+          "url": "https://cgbookcase.b-cdn.net/textures/thumbnails/OakLeaf01_1K/OakLeaf01_1K_front_Height.png",
+          "file": "OakLeaf01_1K_front_Height.png",
+          "sha256": "10273175237331e274af3f136cf3fc93334209c8e21bfbe538d3ded18243e1bf",
+          "bytes": 204382
+        },
+        {
+          "semantic": "roughness",
+          "url": "https://cgbookcase.b-cdn.net/textures/thumbnails/OakLeaf01_1K/OakLeaf01_1K_front_Roughness.png",
+          "file": "OakLeaf01_1K_front_Roughness.png",
+          "sha256": "0584476fa4cba96cf0296d044d400154c63842f3f5efa203c67f098ebce64447",
+          "bytes": 399046
+        },
+        {
+          "semantic": "ao",
+          "url": "https://cgbookcase.b-cdn.net/textures/thumbnails/OakLeaf01_1K/OakLeaf01_1K_front_AO.png",
+          "file": "OakLeaf01_1K_front_AO.png",
+          "sha256": "fa2b8d08064e43290cdcc8798d5f0b7472153da410ce4128fbd01eda5320758c",
+          "bytes": 238239
+        },
+        {
+          "semantic": "opacity",
+          "url": "https://cgbookcase.b-cdn.net/textures/thumbnails/OakLeaf01_1K/OakLeaf01_1K_front_Opacity.png",
+          "file": "OakLeaf01_1K_front_Opacity.png",
+          "sha256": "369d6d653ea297ba31d5f017a8ae3b39b133248bd14306abb329347607606314",
+          "bytes": 37607
+        }
+      ],
+      "page": "https://www.cgbookcase.com/textures/oak-leaf-01",
+      "license_url": "https://www.cgbookcase.com/textures",
+      "authors": [
+        "Dorian Zgraggen"
+      ],
+      "normal_convention": "DirectX"
+    },
+    {
+      "role": "maple-leaf",
+      "provider": "CGBookcase",
+      "asset": "MapleLeaf01",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "semantic": "color",
+          "url": "https://cgbookcase.b-cdn.net/textures/thumbnails/MapleLeaf01_1K/MapleLeaf01_1K_BaseColor.png",
+          "file": "MapleLeaf01_1K_BaseColor.png",
+          "sha256": "ddc2cd7c86fdca731db12ca2f80f88faf9e7031c64658b39b641c3c805db5527",
+          "bytes": 1254799
+        },
+        {
+          "semantic": "normal",
+          "url": "https://cgbookcase.b-cdn.net/textures/thumbnails/MapleLeaf01_1K/MapleLeaf01_1K_Normal.png",
+          "file": "MapleLeaf01_1K_Normal.png",
+          "sha256": "1e19423825982625d493567a0cb6cf7d593f27e84759d454c309475d5b20dc99",
+          "bytes": 1588795
+        },
+        {
+          "semantic": "height",
+          "url": "https://cgbookcase.b-cdn.net/textures/thumbnails/MapleLeaf01_1K/MapleLeaf01_1K_Height.png",
+          "file": "MapleLeaf01_1K_Height.png",
+          "sha256": "90526e379fc166381ccb73f1ae2f3abf4b9e2e9083cfcbbd53561e9f2fb5f750",
+          "bytes": 340882
+        },
+        {
+          "semantic": "roughness",
+          "url": "https://cgbookcase.b-cdn.net/textures/thumbnails/MapleLeaf01_1K/MapleLeaf01_1K_Roughness.png",
+          "file": "MapleLeaf01_1K_Roughness.png",
+          "sha256": "552ba70531542c94148858a8b08f2ea5c15d45ed4c7fa967cd2dc1fa6de3d7af",
+          "bytes": 494594
+        },
+        {
+          "semantic": "ao",
+          "url": "https://cgbookcase.b-cdn.net/textures/thumbnails/MapleLeaf01_1K/MapleLeaf01_1K_AO.png",
+          "file": "MapleLeaf01_1K_AO.png",
+          "sha256": "2e32f30ea099e6d6cfd217543c4d9a22fab5252138ab5447aa72c82bc2ffcaed",
+          "bytes": 335952
+        }
+      ],
+      "page": "https://www.cgbookcase.com/textures/maple-leaf-01",
+      "license_url": "https://www.cgbookcase.com/textures",
+      "authors": [
+        "Dorian Zgraggen"
+      ],
+      "normal_convention": "DirectX"
+    }
+  ],
+  "packing": {
+    "size": 1024,
+    "color": "sRGB RGB; linear roughness A",
+    "relief": "linear height R, OpenGL normal XY GB, cavity A (leaf opacity A)",
+    "leaves": "uniform photo fit; source opacity outline (maple derived from photographed pigment); no scanline warp"
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "role": "asphalt",
+      "height_available": true,
+      "color": "asphalt-color.png",
+      "relief": "asphalt-relief.png"
+    },
+    {
+      "layer": 1,
+      "role": "oak-bark",
+      "height_available": true,
+      "color": "oak-bark-color.png",
+      "relief": "oak-bark-relief.png"
+    },
+    {
+      "layer": 2,
+      "role": "maple-bark",
+      "height_available": true,
+      "color": "maple-bark-color.png",
+      "relief": "maple-bark-relief.png"
+    },
+    {
+      "layer": 3,
+      "role": "oak-leaf",
+      "height_available": true,
+      "color": "oak-leaf-color.png",
+      "relief": "oak-leaf-relief.png"
+    },
+    {
+      "layer": 4,
+      "role": "maple-leaf",
+      "height_available": true,
+      "color": "maple-leaf-color.png",
+      "relief": "maple-leaf-relief.png"
+    }
+  ]
+}
