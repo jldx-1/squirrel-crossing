@@ -21,7 +21,7 @@ const texture = (binding,dimension='2d',sampleType='float')=>({
 const sampler = (binding,type='filtering')=>({binding,visibility:F,sampler:{type}})
 const bindBuffer = (binding,type='read-only-storage',visibility=V)=>({binding,visibility,buffer:{type}})
 const shader = async name=>{
-  const response=await fetch(new URL(name+'.wgsl',import.meta.url))
+  const response=await fetch(new URL(name+'.wgsl?v=291386738393',import.meta.url))
   if(!response.ok) throw Error('Could not load '+name+' shader')
   return response.text()
 }
@@ -47,7 +47,8 @@ export class Renderer {
       layout,entries:resources.map((resource,binding)=>({binding,resource}))
     })
     const buffer=(size,usage)=>d.createBuffer({size,usage:usage|B.COPY_DST})
-    this.global=buffer(352*4,B.UNIFORM)
+    this.global=buffer(384*4,B.UNIFORM)
+    this.sprites=buffer(48*32768,B.VERTEX)
     this.objects=buffer(96*131072,B.STORAGE)
     this.bones=buffer(64*65536,B.STORAGE)
     this.hud=buffer(16*1024*1024,B.VERTEX)
@@ -74,14 +75,14 @@ export class Renderer {
       this.depthView=this.depth.createView()
       this.post=group(post,this.colorView,this.depthView,linear)
     }
-    const [common,worldCode,coastCode,uiCode]=await Promise.all(['common','world','coast','ui'].map(shader))
+    const [common,worldCode,coastCode,uiCode,fxCode]=await Promise.all(['common','world','coast','ui','effects'].map(shader))
     const compile=async(code,label)=>{
       const m=d.createShaderModule({code:common+'\n'+code,label})
       const errors=(await m.getCompilationInfo()).messages.filter(v=>v.type==='error')
       if(errors.length) throw Error(label+': '+errors.map(e=>e.lineNum+' '+e.message).join('\n'))
       return m
     }
-    const [scene,coast,ui]=await Promise.all([compile(worldCode,'world'),compile(coastCode,'coast'),compile(uiCode,'ui')])
+    const [scene,coast,ui,fx]=await Promise.all([compile(worldCode,'world'),compile(coastCode,'coast'),compile(uiCode,'ui'),compile(fxCode,'effects')])
     const pipe=(module,vs,fs,layouts,buffers,targets,depthStencil)=>d.createRenderPipelineAsync({
       label:fs, layout:d.createPipelineLayout({bindGroupLayouts:layouts}),
       vertex:{module,entryPoint:vs,buffers},fragment:{module,entryPoint:fs,targets},
@@ -93,6 +94,9 @@ export class Renderer {
       pipe(scene,'scene','shade',[world,mats,shadow],vertex,[color],depthState),
       pipe(scene,'scene','shade',[world,mats,shadow],vertex,[{...color,blend}],{...depthState,depthWriteEnabled:false}),
       pipe(coast,'fullscreen','finish',[world,post],[],[{format:this.format}]),
+      pipe(fx,'sprite','spriteColor',[world],[{arrayStride:48,stepMode:'instance',attributes:[
+        attribute(0,0,'float32x4'),attribute(1,16,'float32x4'),attribute(2,32,'float32x4')
+      ]}],[{...color,blend}],{...depthState,depthWriteEnabled:false}),
       pipe(ui,'ui_vertex','ui_fragment',[world,overlay],uiVertex,[{format:this.format,blend}])
     ])
     const a=this.assets
@@ -117,7 +121,7 @@ export class Renderer {
     ])
     this.materials=group(mats,repeat,built,relief,scans,scalars,this.tv.createView())
     this.overlay=group(overlay,atlas,linear)
-    ;[this.cast,this.opaque,this.glass,this.finish,this.ui]=ready
+    ;[this.cast,this.opaque,this.glass,this.finish,this.fx,this.ui]=ready
   }
   async loadFile(id,collision){
     if(this.resident.has(id))return
@@ -149,6 +153,9 @@ export class Renderer {
       if(length)d.queue.writeBuffer(dst,0,e.memory.buffer,e.data(at),length)
     }
     write(this.global,0,352*4)
+    d.queue.writeBuffer(this.global,352*4,e.memory.buffer,e.data(13),32*4)
+    const effects=e.data(12)
+    write(this.sprites,11,effects*48)
     write(this.objects,1,e.data(2)*96)
     write(this.bones,3,e.data(4)*64)
     write(this.hud,7,e.data(8)*32)
@@ -170,6 +177,26 @@ export class Renderer {
       }
       batches=new Uint32Array(e.memory.buffer,e.data(5),count*4)
     }
+    // Reject whole off-map caster batches before submitting vertex work. The
+    // conservative bound keeps trees at the shadow edge, even during wind.
+    const parts=new Float32Array(e.memory.buffer,e.data(1),e.data(2)*24)
+    const light=new Float32Array(e.memory.buffer,e.data(0)+32*4,16)
+    function reachesShadow(center,radius,first,length) {
+      const [cx,cy,cz]=center
+      for(let k=first*24;k<(first+length)*24;k+=24){
+        if(parts[k+21]>=0)return true
+        const x=parts[k]*cx+parts[k+4]*cy+parts[k+8]*cz+parts[k+12]
+        const y=parts[k+1]*cx+parts[k+5]*cy+parts[k+9]*cz+parts[k+13]
+        const z=parts[k+2]*cx+parts[k+6]*cy+parts[k+10]*cz+parts[k+14]
+        const bound=radius/16*Math.sqrt(
+          parts[k]**2+parts[k+1]**2+parts[k+2]**2+parts[k+4]**2+parts[k+5]**2+
+          parts[k+6]**2+parts[k+8]**2+parts[k+9]**2+parts[k+10]**2)
+        const u=x*light[0]+y*light[4]+z*light[8]+light[12]
+        const v=x*light[1]+y*light[5]+z*light[9]+light[13]
+        if(Math.max(Math.abs(u),Math.abs(v))<=1.01+bound)return true
+      }
+      return false
+    }
     const encoder=d.createCommandEncoder()
     const geometry=(shadow)=>{
       const pass=encoder.beginRenderPass({
@@ -188,13 +215,27 @@ export class Renderer {
           glass=true
         }
         const mesh=batches[j]
-        const [file,offset,n,indices]=this.assets.meshes[mesh]
+        let geometry=this.assets.meshes[mesh]
+        // Keep a fully skinned, resident actor on screen during a close-up upgrade.
+        if(mesh===2 && !this.files.has(geometry[0]))geometry=this.assets.meshes[62]
+        if(mesh>=387 && mesh<405 && !this.files.has(geometry[0])){
+          const first=mesh-(mesh-387)%3
+          geometry=this.assets.meshes.slice(first,first+3).find(m=>this.files.has(m[0]))||geometry
+        }
+        const [file,offset,n,indices]=geometry
         if(!n||!indices)continue
+        if(shadow && indices*batches[j+2]>30000 &&
+          !reachesShadow(geometry[4],geometry[5],batches[j+1],batches[j+2]))continue
         const gpu=this.files.get(file)
         if(!gpu)continue
         pass.setVertexBuffer(0,gpu,offset,n*32)
         pass.setIndexBuffer(gpu,'uint32',offset+n*32,indices*4)
         pass.drawIndexed(indices,batches[j+2],0,0,batches[j+1])
+      }
+      if(!shadow && effects){
+        pass.setPipeline(this.fx)
+        pass.setVertexBuffer(0,this.sprites)
+        pass.draw(6,effects)
       }
       pass.end()
     }

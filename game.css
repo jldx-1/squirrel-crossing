@@ -3,7 +3,7 @@
 body{margin:0;overflow:hidden;user-select:none}
 [hidden]{display:none!important}
 canvas,#cover{display:block;width:100vw;height:100vh;position:fixed;inset:0;outline:0;touch-action:none}
-#cover{display:flex;align-items:center;background:linear-gradient(90deg,#07110df5,#0a151296 44%,#1017181c 80%),linear-gradient(0deg,#0c1413bb,transparent 30%),url(./cove.jpg) 55% 50%/cover no-repeat,#1d372e}
+#cover{display:flex;align-items:center;background:linear-gradient(90deg,#07110df5,#0a151296 44%,#1017181c 80%),linear-gradient(0deg,#0c1413bb,transparent 30%),var(--view,url(./street.jpg)) 55% 50%/cover no-repeat,#1d372e}
 .panel{width:min(540px,83vw);margin-left:8vw}
 .panel img{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 12px #0004);margin-bottom:clamp(20px,6vh,60px)}
 .line,footer{display:flex;justify-content:space-between;align-items:center;gap:12px}

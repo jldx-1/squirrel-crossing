@@ -36,7 +36,17 @@ fn water(uv:vec2f,ray:vec3f,t:f32,base:vec3f,behind:f32)->vec3f {
     let chop=vec2f(noise(flow),noise(flow*1.32+11.))-.5;
     let swell=vec2f(sin(dot(q,vec2f(2.5,3.8))+time*1.85),sin(dot(q,vec2f(-3.7,6.1))-time*1.72));
     let fade=1./(1.+.05*t);
-    let ripple=(chop*.34+swell*.09+(vec2f(noise(flow*3.6),noise(flow*4.8))-.5)*(.16*fade))*(amount+.12)*fade;
+    var ripple=(chop*.34+swell*.09+(vec2f(noise(flow*3.6),noise(flow*4.8))-.5)*(.16*fade))*(amount+.12)*fade;
+    if distance(q,globals.player.xz)<3. {
+        for(var i=0;i<8;i++){
+            let wake=globals.ripples[i];
+            if wake.w<=0. {continue;}
+            let delta=q-wake.xy;
+            let radius=length(delta);
+            let crest=radius-wake.z*.68;
+            ripple+=delta/max(radius,.001)*cos(crest*68.)*exp(-crest*crest*72.)*.12*wake.w;
+        }
+    }
     let n=normalize(vec3f(ripple.x,1.,ripple.y));
     let r=reflect(ray,n);
     var reflection=atmosphere(r);

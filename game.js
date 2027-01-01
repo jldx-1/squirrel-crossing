@@ -36,13 +36,13 @@ function copy(bytes) {
 }
 function report(){
   progress.value=expected?Math.min(99,100*received/expected):0
-  amount.textContent=(received/1048576).toFixed(1)+' MB'
+  amount.textContent=(received/1048576).toFixed(1)+' MiB'
 }
 async function stream(key) {
   const [path,length,size]=assets.streams[key]
   expected+=length
   if(busy>=5)await new Promise(resolve=>waiters.push(resolve))
-  busy++
+  else busy++
   try {
     const response=await fetch('./game/'+path)
     if(!response.ok)throw Error('Download failed for '+key+' (HTTP '+response.status+')')
@@ -57,8 +57,8 @@ async function stream(key) {
     if(size!==out.byteLength)throw Error('Incomplete download for '+key)
     return out
   } finally {
-    busy--
-    waiters.shift()?.()
+    if(waiters.length)waiters.shift()()
+    else busy--
   }
 }
 function collisionMesh(i){
@@ -86,9 +86,9 @@ function persist(includeRun=true) {
     }
   }catch(err){toast('This browser could not save progress locally.')}
 }
-function readSaves(){
+function readSaves(slots){
   try {
-    for(const slot of [0,1,2]){
+    for(const slot of slots){
       const text=localStorage.getItem(saveKey(slot))
       if(text){copy(encoder.encode(text));e.restore(slot)}
     }
@@ -149,7 +149,7 @@ function sync(gesture=false){
   el('full').hidden=state===1
 }
 function pause(){
-  if(!loading&&!exited&&state===1){e.pause();sync()}
+  if(!stopped&&!loading&&!exited&&state===1){e.pause();sync()}
 }
 function events(){
   window.addEventListener('resize',resize)
@@ -166,7 +166,8 @@ function events(){
   window.addEventListener('keydown',keyboard)
   window.addEventListener('keyup',keyboard)
   function keyboard(ev){
-    if(stopped||loading||exited||ev.metaKey||ev.repeat||ev.code==='F11'||ev.code==='F12')return
+    if(stopped||loading||exited||ev.metaKey||ev.code==='F11'||ev.code==='F12')return
+    if(ev.repeat){ev.preventDefault();return}
     const down=ev.type==='keydown'
     if(ev.ctrlKey && ev.code==='KeyL')return
     ev.preventDefault()
@@ -185,7 +186,7 @@ function events(){
   },{passive:false})
   function pointer(ev) {
     if(stopped||loading||exited)return
-    const move=ev.type==='pointermove', down=ev.type==='pointerdown'
+    const move=ev.type==='mousemove', down=ev.type==='mousedown'
     if(down){
       enableAudio()
       canvas.focus()
@@ -198,7 +199,9 @@ function events(){
     e.pointer(x,y,move?-1:ev.button,down)
     sync(down)
   }
-  for(const name of ['pointermove','pointerdown','pointerup'])canvas.addEventListener(name,pointer)
+  // Pointer events suppress additional buttons on a mouse that already has
+  // one button down. Independent button transitions are needed for aim + fire.
+  for(const name of ['mousemove','mousedown','mouseup'])canvas.addEventListener(name,pointer)
   el('full').onclick=()=>{
     const request=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
     request.catch(()=>toast('Use F11 to toggle fullscreen.'))
@@ -216,6 +219,8 @@ function events(){
 }
 async function loadScene(first) {
   loading=true
+  document.title="Squirrel Crossing · "+(e.data(10)?"Tidal Cove":"Neighborhood")
+  cover.style.setProperty('--view',e.data(10)?'url(./cove.jpg)':'url(./street.jpg)')
   const active=++generation
   e.frame(canvas.width,canvas.height,0,0)
   const ids=renderer.visible(e)
@@ -279,10 +284,10 @@ async function boot() {
   device.lost.then(info=>fail(Error('The graphics device disconnected. '+info.message)))
   resize()
   message.textContent='Loading Squirrel Crossing'
-  const result=await fetch('./manifest.json')
+  const result=await fetch('./manifest.json?v=291386738393')
   if(!result.ok)throw Error('Could not read the game manifest.')
   assets=await result.json()
-  const {Renderer}=await import('./renderer.js')
+  const {Renderer}=await import('./renderer.js?v=291386738393')
   renderer=new Renderer(device,canvas,assets,stream)
   const wasm=stream('browser').then(async bytes=>{
     const instance=await WebAssembly.instantiate(bytes,{env:{
@@ -296,9 +301,10 @@ async function boot() {
   if(stopped)return
   message.textContent='Preparing physics and animation'
   await new Promise(r=>setTimeout(r,25))
+  readSaves([2])
   copy(rig)
   e.web_init()
-  readSaves()
+  readSaves([0,1])
   map=e.data(10)
   await loadScene(true)
 }
