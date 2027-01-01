@@ -21,7 +21,7 @@ const texture = (binding,dimension='2d',sampleType='float')=>({
 const sampler = (binding,type='filtering')=>({binding,visibility:F,sampler:{type}})
 const bindBuffer = (binding,type='read-only-storage',visibility=V)=>({binding,visibility,buffer:{type}})
 const shader = async name=>{
-  const response=await fetch(new URL(name+'.wgsl?v=ec7c595022ee',import.meta.url))
+  const response=await fetch(new URL(name+'.wgsl?v=c4f296d4f15f',import.meta.url))
   if(!response.ok) throw Error('Could not load '+name+' shader')
   return response.text()
 }

@@ -224,6 +224,13 @@ async function loadScene(first) {
   const active=++generation
   e.frame(canvas.width,canvas.height,0,0)
   const ids=renderer.visible(e)
+  // A camera switch or close pass can select the detailed squirrel for the
+  // first time mid-stride. Finish decoding every avatar tier and uploading
+  // its vertex data while the map is loading, before the first playable frame.
+  for(const mesh of [2,62,63,64]){
+    const file=assets.meshes[mesh][0]
+    if(!renderer.resident.has(file)&&!ids.includes(file))ids.push(file)
+  }
   if(ids.length){
     cover.hidden=false
     el('loading').hidden=false
@@ -285,10 +292,10 @@ async function boot() {
   device.lost.then(info=>fail(Error('The graphics device disconnected. '+info.message)))
   resize()
   message.textContent='Loading Squirrel Crossing'
-  const result=await fetch('./manifest.json?v=ec7c595022ee')
+  const result=await fetch('./manifest.json?v=c4f296d4f15f')
   if(!result.ok)throw Error('Could not read the game manifest.')
   assets=await result.json()
-  const {Renderer}=await import('./renderer.js?v=ec7c595022ee')
+  const {Renderer}=await import('./renderer.js?v=c4f296d4f15f')
   renderer=new Renderer(device,canvas,assets,stream)
   const wasm=stream('browser').then(async bytes=>{
     const instance=await WebAssembly.instantiate(bytes,{env:{
