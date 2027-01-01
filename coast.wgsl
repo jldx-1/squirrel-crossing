@@ -15,9 +15,11 @@ fn sky(ray:vec3f)->vec3f {
         let f=broad+.12*noise(p*13.4)+.055*noise(p*31.);
         let clouds=smoothstep(1.2,1.54,f+globals.radiance.w*.62);
         let highlights=mix(vec3f(.24,.31,.44),vec3f(1.12,1.08,.99),sat(2.07-f*1.27+sun*.29));
-        c=mix(c,highlights*(.045+globals.sun.w),clouds*smoothstep(.01,.085,ray.y));
+        c=mix(c,highlights*(.045+globals.sun.w),clouds*smoothstep(.01,.085,ray.y)*mix(.19,1.,smoothstep(.43,.86,globals.radiance.w)));
     }
-    return c;
+    // Low, humid haze at the street horizon, with a softer cloud transition.
+    let haze=(1.-smoothstep(.025,.62,ray.y))*.44*globals.sun.w;
+    return mix(c,globals.horizon.rgb,haze);
 }
 fn colorAt(uv:vec2f)->vec3f {
     return textureSampleLevel(sceneColor,linearSampler,uv,0.).rgb;
@@ -136,5 +138,5 @@ fn water(uv:vec2f,ray:vec3f,t:f32,base:vec3f,behind:f32)->vec3f {
     c=max(c,vec3f(0))*.94;
     let film=sat(1.-.23*dot(uv-.5,uv-.5));
     let display=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);
-    return vec4f(pow(clamp(display*film,vec3f(0),vec3f(1)),vec3f(1./2.2)),1.);
+    return vec4f(clamp(display*film,vec3f(0),vec3f(1)),1.);
 }

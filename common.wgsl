@@ -22,7 +22,8 @@ struct Scene {
     environment: vec4f,
     forward: vec4f,
     lights: array<Light,16>,
-    ripples: array<vec4f,8>
+    ripples: array<vec4f,8>,
+    paws: array<vec4f,12>
 }
 @group(0) @binding(0) var<uniform> globals: Scene;
 fn sat(v:f32)->f32 {return clamp(v,0.,1.);}

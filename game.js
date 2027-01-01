@@ -279,15 +279,16 @@ async function boot() {
   if(!window.isSecureContext||!navigator.gpu)throw Error('WebGPU is unavailable in this browser.')
   const adapter=await navigator.gpu.requestAdapter({powerPreference:'high-performance'})
   if(!adapter)throw Error('No WebGPU graphics adapter was found.')
-  device=await adapter.requestDevice()
+  const requiredFeatures=adapter.features.has('indirect-first-instance')?['indirect-first-instance']:[]
+  device=await adapter.requestDevice({requiredFeatures})
   device.addEventListener('uncapturederror',ev=>fail(ev.error))
   device.lost.then(info=>fail(Error('The graphics device disconnected. '+info.message)))
   resize()
   message.textContent='Loading Squirrel Crossing'
-  const result=await fetch('./manifest.json?v=291386738393')
+  const result=await fetch('./manifest.json?v=ec7c595022ee')
   if(!result.ok)throw Error('Could not read the game manifest.')
   assets=await result.json()
-  const {Renderer}=await import('./renderer.js?v=291386738393')
+  const {Renderer}=await import('./renderer.js?v=ec7c595022ee')
   renderer=new Renderer(device,canvas,assets,stream)
   const wasm=stream('browser').then(async bytes=>{
     const instance=await WebAssembly.instantiate(bytes,{env:{
